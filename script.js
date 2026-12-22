@@ -45,6 +45,7 @@ drawer.addEventListener('click', e => {
 drawer.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
 
 const hero = document.querySelector('.hero');
+const loop = hero.querySelector('video');
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = false;
@@ -54,15 +55,35 @@ function updateMotion() {
   motion.textContent = paused ? 'Resume motion' : 'Pause motion';
   const stop = reduced.matches || paused || !visible || document.hidden || modal.open;
   hero.classList.toggle('paused', stop);
+  if (stop) loop.pause();
+  else loop.play().catch(() => {});
 }
+loop.addEventListener('playing', () => loop.classList.add('loaded'));
+loop.addEventListener('error', () => loop.classList.remove('loaded'));
 motion.onclick = () => { paused = !paused; updateMotion(); };
 reduced.addEventListener('change', updateMotion);
 document.addEventListener('visibilitychange', updateMotion);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   updateMotion();
-}).observe(hero);
+}).observe(loop);
 updateMotion();
+
+const poster = document.querySelector('#workshop-poster');
+poster.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const id = new URL(poster.href).searchParams.get('v');
+  const frame = document.createElement('iframe');
+  frame.className = 'workshop-film';
+  frame.title = 'Shubh Studios AI workshop film';
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  poster.replaceWith(frame);
+  frame.focus();
+});
 
 const workshop = document.querySelector('#workshop-dashboard');
 window.addEventListener('message', event => {

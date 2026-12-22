@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f0e7">
   <meta name="description" content="Explore Shubh Studios services and selected work.">
   <title>Shubh Studios | Services &amp; Selected Work</title>
-  <link rel="stylesheet" href="style.css?v=youtube-1">
+  <link rel="stylesheet" href="style.css?v=homepage-loop">
 </head>
 <body id="top">
   <header class="site-header">
@@ -20,7 +20,7 @@
   </nav></dialog>
   <main>
     <section class="hero" aria-label="Shubh Studios">
-      <h1 class="word" aria-label="Shubh Studios"><span>SHUBH</span><span class="window"><img src="assets/visuals/junoon.jpg" fetchpriority="high" alt=""><button type="button" class="play hero-film" data-video="https://www.youtube-nocookie.com/embed/q4vCVHfobxs" data-label="Shubh Studios showreel" aria-label="Play the Shubh Studios showreel">▶</button></span><span>STUDIOS</span></h1>
+      <h1 class="word" aria-label="Shubh Studios"><span>SHUBH</span><span class="window"><img src="assets/visuals/junoon.jpg" fetchpriority="high" alt=""><video muted playsinline loop preload="none" src="assets/visuals/homepage-loop.webm" aria-hidden="true"></video></span><span>STUDIOS</span></h1>
       <p>We make AI films, promotional reels and interactive websites.</p>
       <div class="actions"><a class="btn-dark" href="#portfolio">Explore our work ↓</a><a class="pill" href="#plans">Our services</a></div>
       <div class="mq" aria-hidden="true">
@@ -166,7 +166,10 @@
       <div class="container">
         <h2 id="workshop-title">AI workshops for <em>schools and colleges</em></h2>
       </div>
-      <iframe class="workshop-film" loading="lazy" title="Shubh Studios AI workshop film" src="https://www.youtube-nocookie.com/embed/OcsfgKyyNuE" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <a class="workshop-film workshop-poster" id="workshop-poster" href="https://www.youtube.com/watch?v=OcsfgKyyNuE">
+        <img src="assets/visuals/workshop-film.jpg" alt="" loading="lazy">
+        <span>▶ <span>Play the workshop film</span></span>
+      </a>
       <div class="container">
         <iframe title="AI Professional degree workshop dashboard" id="workshop-dashboard" loading="lazy" sandbox="allow-scripts" src="workshop.html"></iframe>
       </div>
@@ -539,6 +542,6 @@
       <div id="sample-video"></div>
     </div>
   </dialog>
-  <script src="script.js?v=youtube-1"></script>
+  <script src="script.js?v=homepage-loop"></script>
 </body>
 </html>

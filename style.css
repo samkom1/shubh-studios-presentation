@@ -322,17 +322,26 @@ address{flex-direction:column;gap:10px}
   min-height: 200px;
   border: 0;
 }
-.hero-film {
+.workshop-poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.workshop-poster img {
   position: absolute;
   inset: 0;
-  display: grid;
   width: 100%;
-  place-items: center;
-  background: rgb(28 16 11 / .25);
-  color: white;
-  font-size: 20px;
+  height: 100%;
+  object-fit: cover;
 }
-.hero-film:focus-visible {
-  outline: 2px solid white;
-  outline-offset: -4px;
+.workshop-poster > span {
+  position: relative;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: #2a1a12;
+}
+.workshop-poster:focus-visible {
+  outline: 3px solid #efa77e;
+  outline-offset: -5px;
 }
