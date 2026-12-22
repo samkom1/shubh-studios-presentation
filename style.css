@@ -171,7 +171,7 @@ address{flex-direction:column;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
-#workshop iframe{display:block;width:100%;height:1150px;border:none;border-radius:var(--r-xl);margin-top:36px;background:#0c0b10}
+#workshop-dashboard{display:block;width:100%;height:1150px;border:none;border-radius:var(--r-xl);margin-top:36px;background:#0c0b10}
 
 .website-link {
   flex-basis: 100%;
@@ -309,4 +309,30 @@ address{flex-direction:column;gap:10px}
 @media(max-width:520px){
   .software-links a{padding:13px 12px}
   .software iframe{height:76svh}
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  height: min(68dvh, 720px);
+  min-height: 200px;
+  border: 0;
+}
+.workshop-film {
+  min-height: 200px;
+  border: 0;
+}
+.hero-film {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  background: rgb(28 16 11 / .25);
+  color: white;
+  font-size: 20px;
+}
+.hero-film:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
 }

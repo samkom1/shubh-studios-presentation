@@ -1,88 +1,25 @@
 const modal = document.getElementById('video-modal');
 const video = document.getElementById('sample-video');
 const videoLabel = document.getElementById('video-label');
-const playback = document.getElementById('playback');
-const seek = document.getElementById('seek');
-const videoTime = document.getElementById('video-time');
-const mute = document.getElementById('mute');
-const videoStatus = document.getElementById('video-status');
 let previousFocus;
-
-function formatTime(seconds) {
-  const whole = Math.floor(seconds);
-  return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
-}
-
-function syncPlayer() {
-  const ready = modal.open && Number.isFinite(video.duration) && video.duration > 0;
-  const elapsed = ready ? video.currentTime : 0;
-  const total = ready ? video.duration : 0;
-  seek.disabled = !ready;
-  seek.max = total;
-  seek.value = elapsed;
-  seek.setAttribute('aria-valuetext', formatTime(elapsed) + ' of ' + formatTime(total));
-  videoTime.textContent = formatTime(elapsed) + ' / ' + formatTime(total);
-  playback.textContent = !video.paused && !video.ended ? 'Pause' : 'Play';
-}
-
-function showVideoStatus(message) {
-  videoStatus.textContent = message;
-  videoStatus.hidden = !message;
-}
-
-function playSample() {
-  video.play().catch(error => {
-    if (modal.open && error.name !== 'AbortError' && !video.error) {
-      showVideoStatus('Select Play to start the video.');
-    }
-  });
-}
-
-function togglePlayback() {
-  if (video.paused || video.ended) {
-    if (video.error) video.load();
-    playSample();
-  } else {
-    video.pause();
-    showVideoStatus('');
-  }
-  syncPlayer();
-}
-
-playback.addEventListener('click', togglePlayback);
-video.addEventListener('click', togglePlayback);
-seek.addEventListener('input', () => {
-  const position = Number(seek.value);
-  if (!seek.disabled) video.currentTime = position;
-});
-mute.addEventListener('click', () => {
-  video.muted = !video.muted;
-  mute.textContent = video.muted ? 'Unmute' : 'Mute';
-  mute.setAttribute('aria-pressed', String(video.muted));
-});
-for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended', 'seeked']) {
-  video.addEventListener(event, syncPlayer);
-}
-video.addEventListener('waiting', () => {
-  if (modal.open && !video.paused) showVideoStatus('Buffering…');
-});
-video.addEventListener('playing', () => showVideoStatus(''));
-video.addEventListener('error', () => {
-  if (!modal.open) return;
-  syncPlayer();
-  showVideoStatus('The video could not load. Select Play to retry.');
-});
 
 document.querySelectorAll('.play[data-video]').forEach(button => {
   button.addEventListener('click', () => {
     previousFocus = button;
-    videoLabel.textContent = button.dataset.label || 'Sample video';
+    const title = button.dataset.label || 'Sample video';
+    videoLabel.textContent = title;
+    const frame = document.createElement('iframe');
+    frame.title = title;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    const url = new URL(button.dataset.video);
+    url.searchParams.set('playsinline', '1');
+    url.searchParams.set('autoplay', '1');
+    frame.src = url.href;
+    video.replaceChildren(frame);
     modal.showModal();
     updateMotion();
-    video.src = button.dataset.video;
-    syncPlayer();
-    showVideoStatus('Loading video…');
-    playSample();
   });
 });
 
@@ -91,11 +28,7 @@ modal.addEventListener('click', event => {
   if (event.target === modal) modal.close();
 });
 modal.addEventListener('close', () => {
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
-  showVideoStatus('');
-  syncPlayer();
+  video.replaceChildren();
   updateMotion();
   previousFocus?.focus({ preventScroll: true });
 });
@@ -112,7 +45,6 @@ drawer.addEventListener('click', e => {
 drawer.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
 
 const hero = document.querySelector('.hero');
-const loop = hero.querySelector('video');
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = false;
@@ -122,21 +54,17 @@ function updateMotion() {
   motion.textContent = paused ? 'Resume motion' : 'Pause motion';
   const stop = reduced.matches || paused || !visible || document.hidden || modal.open;
   hero.classList.toggle('paused', stop);
-  if (stop) loop.pause();
-  else loop.play().catch(() => {});
 }
-loop.addEventListener('playing', () => loop.classList.add('loaded'));
-loop.addEventListener('error', () => loop.classList.remove('loaded'));
 motion.onclick = () => { paused = !paused; updateMotion(); };
 reduced.addEventListener('change', updateMotion);
 document.addEventListener('visibilitychange', updateMotion);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   updateMotion();
-}).observe(loop);
+}).observe(hero);
 updateMotion();
 
-const workshop = document.querySelector('#workshop iframe');
+const workshop = document.querySelector('#workshop-dashboard');
 window.addEventListener('message', event => {
   if (event.source !== workshop.contentWindow) return;
   const height = event.data?.workshopHeight;
