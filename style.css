@@ -287,3 +287,15 @@ address{flex-direction:column;gap:10px}
   .modal-head,.player-controls{gap:5px;padding-inline:8px}
   .player-controls button,#video-time{font-size:12px}
 }
+
+/* Full-width workshop film above the dashboard. */
+.workshop-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100svh;
+  aspect-ratio: 16 / 9;
+  margin-top: clamp(24px, 4vw, 48px);
+  object-fit: contain;
+  background: #0c0b10;
+}
