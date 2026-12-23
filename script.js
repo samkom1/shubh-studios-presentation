@@ -6,6 +6,7 @@ let previousFocus;
 document.querySelectorAll('.play[data-video]').forEach(button => {
   button.addEventListener('click', () => {
     previousFocus = button;
+    modal.classList.toggle('portrait', button.dataset.orientation === 'portrait');
     const title = button.dataset.label || 'Sample video';
     videoLabel.textContent = title;
     const frame = document.createElement('iframe');

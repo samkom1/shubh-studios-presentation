@@ -345,3 +345,14 @@ address{flex-direction:column;gap:10px}
   outline: 3px solid #efa77e;
   outline-offset: -5px;
 }
+
+/* Keep Shorts close to their source aspect ratio without clipping the player. */
+.video-modal.portrait {
+  width: min(92vw, max(200px, 43dvh), 410px);
+}
+.video-modal.portrait iframe {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100dvh - 90px);
+  background: #100907;
+}
